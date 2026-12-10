@@ -1,6 +1,8 @@
 # Resell Pro for Claude Code, Cursor, Antigravity, and Gemini CLI
 
 [![Resell Pro MCP connector](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-flipradar-resell-pro-claude-plugin-fe5e7b11/badge.svg)](https://www.tensorblock.co/mcp/servers/github-flipradar-resell-pro-claude-plugin-fe5e7b11)
+
 
 Resell Pro connects compatible AI clients to read-only, observed Vinted market
 analytics. Use it to get a market overview, compare brands and countries,
