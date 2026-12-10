@@ -3,7 +3,7 @@
   "name": "io.github.flipradar/resell-pro",
   "title": "Resell Pro",
   "description": "Observed Vinted analytics: sold and active listings, brand momentum, niches, and sourcing prompts.",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "websiteUrl": "https://resellpro.com/tools/mcp",
   "repository": {
     "url": "https://github.com/flipradar/resell-pro-claude-plugin",
