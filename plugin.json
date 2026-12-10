@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "resell-pro",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "description": "Analyze observed Vinted sold and active listings, inspect item details, compare brands, and research resale markets with Resell Pro.",
   "author": {
     "name": "Resell Pro",
