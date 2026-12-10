@@ -1,6 +1,6 @@
 {
   "name": "resell-pro",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "description": "Analyze observed Vinted sold and active listings, inspect item details, compare brands, and research resale markets with Resell Pro.",
   "mcpServers": {
     "resell-pro": {

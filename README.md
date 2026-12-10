@@ -58,7 +58,7 @@ claude --plugin-dir /path/to/resell-pro-claude-plugin
 Claude Code 2.1.128 or newer can also load the release ZIP directly:
 
 ```sh
-claude --plugin-dir /path/to/resell-pro-claude-plugin-1.4.0.zip
+claude --plugin-dir /path/to/resell-pro-claude-plugin-1.6.0.zip
 ```
 
 ### Cursor
@@ -103,17 +103,22 @@ flow.
 | `check_listing_deal` | `listing_url` (Vinted URL) or numeric `item_id`, optional `country`, `period_days`, `target_margin_percent` | Paste a Vinted listing URL or item ID to compare asking price against observed sold comps and get a deal score, verdict, and estimated resale profit. |
 | `list_marketplace_filters` | Optional `section` (`all`, `countries`, `conditions`, `currencies`, `brands`, `categories`, `colors`, `materials`, `sizes`), `query`, `country` | Supported Vinted countries, conditions, currencies, and live brand/category/attribute taxonomy lookups for accurate filtering. |
 | `get_brand_breakdown` | `brand` or numeric `brand_id`, optional `country`, optional `period_days` (7 to 90) | Aggregated brand breakdown: sold price buckets, top-selling categories with sales share, and fast-selling keyword, color, and size drivers. |
+| `draft_vinted_listing` | `brand`, optional `model`, `item_type`, `category`, `country`, `condition`, `size`, `color`, `gender`, `material_or_feature`, `era_or_style`, `flaw_note`, `measurement_a`, `measurement_b`, `buy_price` | Generate 3 SEO-optimized Vinted title variants, a ready-to-paste description, 0 to 100 SEO score, fast-selling brand keywords, and 3 data-backed price tiers (fast sale, market median, patient). |
+| `link_my_shop` / `unlink_my_shop` | Vinted profile URL or username (`vendor_id` for unlink) | Link or unlink the user's own Vinted shop on their Resell Pro account without signing in to Vinted. |
+| `my_shop_overview` | Optional `vendor_id` | 30-day audit of the user's own linked Vinted shop: observed sales, revenue, active value, dormant and mispriced counts, health score, and net profit when costs are recorded. |
+| `my_shop_listings` | `focus` (`dormant`, `overpriced`, `underpriced`, `sold`, `all`), optional `vendor_id`, `query`, `limit` | List the user's own Vinted listings to reprice, refresh, or relist, with market medians and Vinted/Resell Pro links. |
 
 ### Built-in MCP prompts and resources
 
-The remote MCP server exposes four native workflow prompts: `thrift_buy_check`,
-`weekly_sourcing_plan`, `price_my_item`, and `brand_deep_dive`, plus two native
-MCP reference resources (`resellpro://countries` and `resellpro://conditions`).
+The remote MCP server exposes seven native workflow prompts: `thrift_buy_check`,
+`weekly_sourcing_plan`, `price_my_item`, `brand_deep_dive`, `refresh_my_shop`,
+`answer_buyer_offer`, and `draft_listing`, plus two native MCP reference
+resources (`resellpro://countries` and `resellpro://conditions`).
 
-The included skills are `/resell-pro:thrift-check`, `/resell-pro:deal-checker`,
-`/resell-pro:country-arbitrage`, `/resell-pro:latest-sales`,
-`/resell-pro:niche-research`, `/resell-pro:compare-brands`, and
-`/resell-pro:market-trends`.
+The included skills are `/resell-pro:draft-listing`, `/resell-pro:thrift-check`,
+`/resell-pro:deal-checker`, `/resell-pro:country-arbitrage`,
+`/resell-pro:latest-sales`, `/resell-pro:niche-research`,
+`/resell-pro:compare-brands`, and `/resell-pro:market-trends`.
 
 For example: "Should I buy a Carhartt Detroit jacket M for 25 EUR to resell on Vinted in France?",
 "Show the 20 latest observed Nike sales in France", or

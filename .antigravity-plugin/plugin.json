@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "resell-pro",
   "displayName": "Resell Pro",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "description": "Analyze observed Vinted sold and active listings, inspect item details, compare brands, research product niches, and discover resale market trends across 23 European countries with Resell Pro.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
