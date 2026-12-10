@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.flipradar/resell-pro",
   "title": "Resell Pro",
-  "description": "Observed Vinted market analytics: sold and active listings, item details, brand comparisons, niche research, trends, and sourcing prompts.",
+  "description": "Observed Vinted analytics: sold and active listings, brand momentum, niches, and sourcing prompts.",
   "version": "1.2.0",
   "websiteUrl": "https://resellpro.com/tools/mcp",
   "repository": {
