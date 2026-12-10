@@ -9,13 +9,14 @@ Use only the `analyze_market_segment` tool from the Resell Pro MCP for keyword
 segment data. Do not use shell commands, HTTP clients, scraped pages, browser
 automation, or other side channels to obtain market data.
 
-Ask for keywords when they are missing. Send exactly these supported inputs:
+Ask for at least one product filter when missing. Supported inputs include:
 
-- `keywords`: required plain-text product, niche, or style phrase, 2 to 64 characters.
+- Product filters: `keywords`, `brand`, `category`, `condition`, `size`, `color`,
+  `material`, `video_game_platform`, `pattern`, and optional `min_price`/`max_price`.
 - `country`: Vinted country code. It defaults to `fr`; accepted values are `fr`,
   `de`, `es`, `it`, `uk`, `us`, `nl`, `be`, `pl`, `lt`, `cz`, `at`, `se`, `lu`,
   `pt`, `sk`, `hu`, `ro`, `dk`, `fi`, `hr`, `gr`, and `ie`.
-- `period_days`: `7`, `14`, or `30` complete days; it defaults to `30`.
+- `period_days`: `7`, `14`, `30`, or `90` complete days; it defaults to `30`.
 
 Use the returned dates, country, currency, and timezone in the answer. Report
 only the metrics the tool returns: observed items sold, median sold price,

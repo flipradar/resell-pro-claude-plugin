@@ -1,7 +1,7 @@
 {
   "name": "resell-pro",
-  "version": "1.1.0",
-  "description": "Find recent observed Vinted sales, compare brands, and research resale markets with Resell Pro.",
+  "version": "1.2.0",
+  "description": "Analyze observed Vinted sold and active listings, inspect item details, compare brands, and research resale markets with Resell Pro.",
   "mcpServers": {
     "resell-pro": {
       "httpUrl": "https://resellpro.com/mcp",

@@ -3,15 +3,16 @@
 [![Resell Pro MCP connector](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro)
 
 Resell Pro connects compatible AI clients to read-only, observed Vinted market
-analytics. Use it to get a market overview, compare brands, research keyword
-niches, find recent country-specific trends, and browse individual observed sold listings.
+analytics. Use it to get a market overview, compare brands, research filtered
+product niches, find country-specific trends, browse individual observed sold
+and active listings, inspect item details, and run guided sourcing workflows.
 
 ## Install and connect
 
 | Client | Package entry point | Setup |
 | --- | --- | --- |
 | Antigravity | `.antigravity-plugin/plugin.json` and `mcp_config.json` | Install from the Antigravity Marketplace once listed, or install directly from this GitHub repository with `agy plugin install`. |
-| Claude Code and Cowork | `.claude-plugin/plugin.json` | Install from Claude's plugin directory once listed. |
+| Claude Code and Cowork | `.claude-plugin/plugin.json` | Install from the [Claude directory listing](https://claude.ai/directory/resellpro) or load from this repository. |
 | Cursor | `.cursor-plugin/plugin.json` | Install from Cursor's plugin marketplace once listed, or load a local clone for development. |
 | Gemini CLI | `gemini-extension.json` | Install the public GitHub repository as an extension. |
 | Agent Plugins clients | `plugin.json` and `mcp.json` | Install using the client's Agent Plugins workflow. |
@@ -37,9 +38,7 @@ normal browser OAuth flow when prompted under **Customizations > Installed**.
 
 ### Claude Code and Cowork
 
-Once this plugin is listed in the Anthropic directory, install **Resell Pro**
-from Claude's plugin directory. The plugin automatically configures the remote
-MCP endpoint `https://resellpro.com/mcp`.
+Install **Resell Pro** from the [Claude directory listing](https://claude.ai/directory/resellpro). The connector automatically configures the remote MCP endpoint `https://resellpro.com/mcp`.
 
 When Claude starts the connection, complete the normal OAuth flow in your
 browser. Sign in directly with Resell Pro and review the consent screen. Do not
@@ -57,7 +56,7 @@ claude --plugin-dir /path/to/resell-pro-claude-plugin
 Claude Code 2.1.128 or newer can also load the release ZIP directly:
 
 ```sh
-claude --plugin-dir /path/to/resell-pro-claude-plugin-1.1.0.zip
+claude --plugin-dir /path/to/resell-pro-claude-plugin-1.2.0.zip
 ```
 
 ### Cursor
@@ -91,18 +90,36 @@ flow.
 | Tool | Inputs | Use it for |
 | --- | --- | --- |
 | `marketplace_overview` | No arguments | Last 30 days of observed sales, leading tracked brands, and categories. |
-| `compare_brands` | Optional `period_days` (7–90), `country`, `query`, `sort` | Brand-level observed sales, revenue, prices, unique sellers, and short-term momentum. |
-| `analyze_market_segment` | `keywords`, optional `country`, optional `period_days` (7, 14, or 30) | Keyword-niche observed sales, sold prices, time to sell, active listings, and sell-through. |
+| `compare_brands` | Optional `period_days` (7 to 90), `country`, `query`, `sort` | Brand-level observed sales, revenue, prices, unique sellers, and short-term momentum. |
+| `analyze_market_segment` | Filtered segment (`keywords`, `brand`, `category`, `condition`, `size`, `color`, `material`, `video_game_platform`, `pattern`, `min_price`/`max_price`), optional `country`, optional `period_days` (7, 14, 30, or 90) | Observed sales, sold prices, time to sell, active listings, and sell-through for a filtered segment. |
 | `discover_market_trends` | Optional `country` | Tracked breakout keywords, brands, and categories for one country. |
-| `search_sold_items` | Required `sold_observed_from` and `sold_observed_to`; optional `keywords`, `brand`, `category`, `country`, `sort`, `limit`, `offset` | Individual observed sold listings with dates, prices and links. Up to 50 per call; unfiltered windows up to 168 hours, filtered windows up to 90 days. |
+| `search_sold_items` | Required `sold_observed_from` and `sold_observed_to`; optional `keywords`, `brand`, `category`, `condition`, `size`, `color`, `material`, `video_game_platform`, `pattern`, `min_price`/`max_price`, `country`, `sort`, `limit`, `offset` | Individual observed sold listings with dates, prices, conditions, days to sell, and links. Up to 50 per call; unfiltered windows up to 168 hours, filtered windows up to 90 days. |
+| `search_active_items` | At least one product filter (`keywords`, `brand`, `category`, `condition`, `size`, `color`, `material`, `video_game_platform`, `pattern`) plus optional `min_price`/`max_price`, `country`, `sort`, `limit`, `offset` | Currently active Vinted listings to compare competing supply and live asking prices. Up to 50 per call. |
+| `get_item_details` | Required `item_id`, optional `country` | Full observed details for one Vinted listing: description, condition, size, colors, ISBN, author, photos, sold price/date, and time to sell. |
 
-The included skills are `/resell-pro:latest-sales`, `/resell-pro:niche-research`,
-`/resell-pro:compare-brands`, and `/resell-pro:market-trends`.
+### Built-in MCP prompts
 
-For example: "Show the 20 latest observed Nike sales in France", or
+The remote MCP server also exposes four native workflow prompts: `thrift_buy_check`,
+`weekly_sourcing_plan`, `price_my_item`, and `brand_deep_dive`.
+
+The included skills are `/resell-pro:thrift-check`, `/resell-pro:latest-sales`,
+`/resell-pro:niche-research`, `/resell-pro:compare-brands`, and
+`/resell-pro:market-trends`.
+
+For example: "Should I buy a Carhartt Detroit jacket M for 25 EUR to resell on Vinted in France?",
+"Show the 20 latest observed Nike sales in France", or
 "Find iPhones observed sold last calendar week in France, excluding accessories".
 The latest-sales skill resolves an explicit observation window and returns
 listing prices and links without claiming exact transaction times or paid amounts.
+
+### Headless agents and personal API keys
+
+Clients that cannot run browser OAuth (such as Grok Bot, Composio, Manus, OpenBot,
+or n8n) can authenticate to `https://resellpro.com/mcp` with a Resell Pro Max
+personal API key (`rp_live_...`) generated in Settings, passed via
+`Authorization: Bearer rp_live_...` or `X-API-Key: rp_live_...`. Interactive
+clients such as Claude, ChatGPT, Cursor, Antigravity, and Gemini CLI should
+always use the standard browser OAuth flow.
 
 ## Interpretation and limits
 
