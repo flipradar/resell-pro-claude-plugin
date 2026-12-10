@@ -3,9 +3,11 @@
 [![Resell Pro MCP connector](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro)
 
 Resell Pro connects compatible AI clients to read-only, observed Vinted market
-analytics. Use it to get a market overview, compare brands, research filtered
-product niches, find country-specific trends, browse individual observed sold
-and active listings, inspect item details, and run guided sourcing workflows.
+analytics. Use it to get a market overview, compare brands and countries,
+calculate flip profit and max buy prices, evaluate Vinted listing URLs against
+sold comps, research filtered product niches, find country-specific trends,
+browse individual observed sold and active listings, inspect item details, and
+run guided sourcing workflows.
 
 ## Install and connect
 
@@ -56,7 +58,7 @@ claude --plugin-dir /path/to/resell-pro-claude-plugin
 Claude Code 2.1.128 or newer can also load the release ZIP directly:
 
 ```sh
-claude --plugin-dir /path/to/resell-pro-claude-plugin-1.2.0.zip
+claude --plugin-dir /path/to/resell-pro-claude-plugin-1.3.0.zip
 ```
 
 ### Cursor
@@ -96,11 +98,16 @@ flow.
 | `search_sold_items` | Required `sold_observed_from` and `sold_observed_to`; optional `keywords`, `brand`, `category`, `condition`, `size`, `color`, `material`, `video_game_platform`, `pattern`, `min_price`/`max_price`, `country`, `sort`, `limit`, `offset` | Individual observed sold listings with dates, prices, conditions, days to sell, and links. Up to 50 per call; unfiltered windows up to 168 hours, filtered windows up to 90 days. |
 | `search_active_items` | At least one product filter (`keywords`, `brand`, `category`, `condition`, `size`, `color`, `material`, `video_game_platform`, `pattern`) plus optional `min_price`/`max_price`, `country`, `sort`, `limit`, `offset` | Currently active Vinted listings to compare competing supply and live asking prices. Up to 50 per call. |
 | `get_item_details` | Required `item_id`, optional `country` | Full observed details for one Vinted listing: description, condition, size, colors, ISBN, author, photos, sold price/date, and time to sell. |
+| `compare_countries` | Optional `countries` (2 to 8 European Vinted markets), product filters (`keywords`, `brand`, `category`, `condition`, `size`, `color`, `material`), `period_days` (7, 14, 30, or 90) | Cross-country Vinted arbitrage: compare median sold prices, sell-through, median days to sell, active supply, and price spread across countries. |
+| `evaluate_flip_profit` | `buy_price`, optional `target_sale_price` or product filters (`keywords`, `brand`, `category`, `condition`, `country`), `target_margin_percent`, `shipping_cost`, `other_costs`, `lot_size` | Deterministic Vinted flip calculator: buyer protection fee, net profit, ROI, margin, and max buy price for a target margin, optionally anchored in live Vinted sold comps. |
+| `check_listing_deal` | `listing_url` (Vinted URL) or numeric `item_id`, optional `country`, `period_days`, `target_margin_percent` | Paste a Vinted listing URL or item ID to compare asking price against observed sold comps and get a deal score, verdict, and estimated resale profit. |
+| `list_marketplace_filters` | Optional `section` (`all`, `countries`, `conditions`, `currencies`, `brands`, `categories`, `colors`, `materials`, `sizes`), `query`, `country` | Supported Vinted countries, conditions, currencies, and live brand/category/attribute taxonomy lookups for accurate filtering. |
 
-### Built-in MCP prompts
+### Built-in MCP prompts and resources
 
-The remote MCP server also exposes four native workflow prompts: `thrift_buy_check`,
-`weekly_sourcing_plan`, `price_my_item`, and `brand_deep_dive`.
+The remote MCP server exposes four native workflow prompts: `thrift_buy_check`,
+`weekly_sourcing_plan`, `price_my_item`, and `brand_deep_dive`, plus two native
+MCP reference resources (`resellpro://countries` and `resellpro://conditions`).
 
 The included skills are `/resell-pro:thrift-check`, `/resell-pro:latest-sales`,
 `/resell-pro:niche-research`, `/resell-pro:compare-brands`, and
