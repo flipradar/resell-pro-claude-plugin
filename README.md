@@ -2,12 +2,13 @@
 
 [![Resell Pro MCP connector](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro)
 
-Resell Pro connects compatible AI clients to read-only, observed Vinted market
-analytics. Use it to get a market overview, compare brands and countries,
-calculate flip profit and max buy prices, evaluate Vinted listing URLs against
-sold comps, research filtered product niches, find country-specific trends,
-browse individual observed sold and active listings, inspect item details, and
-run guided sourcing workflows.
+Resell Pro connects compatible AI clients to observed Vinted market analytics,
+listing drafting, and your own linked Vinted shop audit. Use it to get a market
+overview, compare brands and countries, calculate flip profit and max buy
+prices, evaluate Vinted listing URLs against sold comps, research filtered
+product niches, find country-specific trends, browse individual observed sold
+and active listings, inspect item details, draft SEO-ready Vinted listings,
+audit your own linked Vinted shop, and run guided sourcing workflows.
 
 ## Install and connect
 
@@ -58,7 +59,7 @@ claude --plugin-dir /path/to/resell-pro-claude-plugin
 Claude Code 2.1.128 or newer can also load the release ZIP directly:
 
 ```sh
-claude --plugin-dir /path/to/resell-pro-claude-plugin-1.6.0.zip
+claude --plugin-dir /path/to/resell-pro-claude-plugin-1.7.0.zip
 ```
 
 ### Cursor
@@ -107,6 +108,7 @@ flow.
 | `link_my_shop` / `unlink_my_shop` | Vinted profile URL or username (`vendor_id` for unlink) | Link or unlink the user's own Vinted shop on their Resell Pro account without signing in to Vinted. |
 | `my_shop_overview` | Optional `vendor_id` | 30-day audit of the user's own linked Vinted shop: observed sales, revenue, active value, dormant and mispriced counts, health score, and net profit when costs are recorded. |
 | `my_shop_listings` | `focus` (`dormant`, `overpriced`, `underpriced`, `sold`, `all`), optional `vendor_id`, `query`, `limit` | List the user's own Vinted listings to reprice, refresh, or relist, with market medians and Vinted/Resell Pro links. |
+| `send_feedback` | `category` (`tool_error`, `wrong_data`, `missing_feature`, `other`), `summary`, optional `tool_name`, `details` | Send a short factual report about a failed tool, wrong or missing data, or missing feature to the Resell Pro team. |
 
 ### Built-in MCP prompts and resources
 
@@ -159,8 +161,8 @@ This plugin contains no hooks, scripts, embedded secrets, or telemetry code.
 
 - Support: [hello@resellpro.com](mailto:hello@resellpro.com)
 - Documentation: [Resell Pro MCP](https://resellpro.com/tools/mcp)
-- Privacy: [Resell Pro MCP privacy notice](https://resellpro.com/mcp/privacy)
-- Terms: [Resell Pro MCP terms](https://resellpro.com/mcp/terms)
+- Privacy: [Resell Pro privacy policy](https://resellpro.com/privacy) and [MCP privacy notice](https://resellpro.com/mcp/privacy)
+- Terms: [Resell Pro terms of service](https://resellpro.com/terms) and [MCP terms](https://resellpro.com/mcp/terms)
 
 ## License
 
