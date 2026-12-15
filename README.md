@@ -1,14 +1,36 @@
-# Resell Pro for Claude Code, Cursor, Antigravity, and Gemini CLI
+# Vinted MCP server and Claude connector by Resell Pro
+
 
 [![Resell Pro MCP connector](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro)
 
-Resell Pro connects compatible AI clients to observed Vinted market analytics,
-listing drafting, and your own linked Vinted shop audit. Use it to get a market
-overview, compare brands and countries, calculate flip profit and max buy
-prices, evaluate Vinted listing URLs against sold comps, research filtered
-product niches, find country-specific trends, browse individual observed sold
-and active listings, inspect item details, draft SEO-ready Vinted listings,
-audit your own linked Vinted shop, and run guided sourcing workflows.
+Compare observed Vinted sales with active listings, check resale margins and
+review your shop from Claude, ChatGPT, Cursor or Gemini CLI. The hosted
+[Resell Pro MCP server](https://resellpro.com/tools/mcp) also supports listing
+drafts for you to review and copy into Vinted.
+
+## Connect Vinted data to Claude
+
+[Open Resell Pro in Claude](https://claude.ai/directory/resellpro), select
+Connect or Install and approve access with your Resell Pro account. To use
+the connector directly in Claude Code, run this command in your project.
+
+```sh
+claude mcp add --transport http resellpro https://resellpro.com/mcp
+```
+
+Open Claude Code and select `resellpro` in `/mcp` to authenticate. For ChatGPT,
+[open the Resell Pro listing](https://chatgpt.com/plugins/plugin_asdk_app_6adb79f533f08191a91c374bfb0d70ca)
+and follow the connection prompts.
+
+Try this question in a conversation with Resell Pro enabled.
+
+> Compare Nike hoodies on Vinted in France and Germany over the last 30 days.
+> Show the median price, time to sell and observed sales in each market.
+> Flag small samples and missing data.
+
+Prices reflect listings when detected as sold. The negotiated amount may
+differ. Resell Pro is independent of Vinted. Market research does not require
+a Vinted login.
 
 ## Install and connect
 
@@ -149,11 +171,11 @@ does not estimate missing data. If a response includes `demo.sample_data: true`,
 it is representative sample data only and must not guide real sourcing or
 pricing decisions.
 
-A free Resell Pro account includes 50 tool calls per calendar month (UTC).
-Once they are used, tools return `code: free_quota_reached` with an upgrade
-link and the reset date instead of results; relay the link and do not estimate
-the missing data. Resell Pro Max has no monthly limit. All accounts are also
-limited to 30 tool calls per minute.
+The free plan includes 50 shared API and MCP calls per UTC month, with a
+daily cap of 20. A single question can use multiple calls. Searches for
+individual sold and active listings require a separate row allowance. See
+[plans and limits](https://resellpro.com/pricing). If a tool reports a limit,
+relay its reset or upgrade instructions and leave missing figures unknown.
 
 This plugin contains no hooks, scripts, embedded secrets, or telemetry code.
 
