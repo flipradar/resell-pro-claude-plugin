@@ -32,6 +32,19 @@ Prices reflect listings when detected as sold. The negotiated amount may
 differ. Resell Pro is independent of Vinted. Market research does not require
 a Vinted login.
 
+### How quickly do Carhartt items sell on Vinted?
+
+[![Connect Resell Pro in Claude, compare Carhartt jackets and trousers, then check seven-day sell-through by country](assets/vinted-mcp-quickstart.gif)](https://resellpro.com/tools/mcp?utm_source=github&utm_medium=referral&utm_campaign=vinted_mcp&utm_content=claude_quickstart)
+
+In our [Vinted brand study](https://resellpro.com/blog/fastest-selling-brands-on-vinted),
+35.5% of tracked Carhartt listings in France sold within a week, compared with
+46.3% in the UK and 53.9% in the US. We tracked listings posted from October 11
+to November 9, 2026. These figures cover all categories. Try a narrower question
+before sourcing a specific item.
+
+> Compare Carhartt jackets and trousers in France over the last 30 days.
+> Show sell-through, time to sell and sample size for each. Flag any missing data.
+
 ## Install and connect
 
 | Client | Package entry point | Setup |
