@@ -1,7 +1,7 @@
 {
   "name": "resell-pro",
   "version": "1.7.0",
-  "description": "Analyze observed Vinted sold and active listings, inspect item details, compare brands, and research resale markets with Resell Pro.",
+  "description": "Manage your Vinted shop with Resell Pro. Track sales, spot slow-moving listings and compare your prices with similar items observed as sold.",
   "mcpServers": {
     "resell-pro": {
       "httpUrl": "https://resellpro.com/mcp",
