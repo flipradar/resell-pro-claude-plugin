@@ -3,10 +3,14 @@
 
 [![Resell Pro MCP connector](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro)
 
-Compare observed Vinted sales with active listings, check resale margins and
-review your shop from Claude, ChatGPT, Cursor or Gemini CLI. The hosted
-[Resell Pro MCP server](https://resellpro.com/tools/mcp) also supports listing
-drafts for you to review and copy into Vinted.
+Manage your Vinted shop from Claude, ChatGPT, Cursor or Gemini CLI with the
+[Resell Pro MCP server](https://resellpro.com/tools/mcp). Link your shop to
+track sales, spot slow-moving listings and see how your prices compare with
+similar items observed as sold. If you record your costs, you can also track
+net profit.
+
+Research what sells, estimate resale margins and draft listings before you
+buy or list an item. You make all price and listing changes yourself on Vinted.
 
 ## Connect Vinted data to Claude
 
@@ -22,7 +26,12 @@ Open Claude Code and select `resellpro` in `/mcp` to authenticate. For ChatGPT,
 [open the Resell Pro listing](https://chatgpt.com/plugins/plugin_asdk_app_6adb79f533f08191a91c374bfb0d70ca)
 and follow the connection prompts.
 
-Try this question in a conversation with Resell Pro enabled.
+Once you link your shop, try asking a question about your inventory.
+
+> Which of my items have been listed for over 30 days? Show me the five
+> priced furthest above comparable items observed as sold.
+
+You can also research the market without linking a shop.
 
 > Compare Nike hoodies on Vinted in France and Germany over the last 30 days.
 > Show the median price, time to sell and observed sales in each market.
