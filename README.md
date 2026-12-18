@@ -62,6 +62,8 @@ before sourcing a specific item.
 | Claude Code and Cowork | `.claude-plugin/plugin.json` | Install from the [Claude directory listing](https://claude.ai/directory/resellpro) or load from this repository. |
 | Cursor | `.cursor-plugin/plugin.json` | Install from Cursor's plugin marketplace once listed, or load a local clone for development. |
 | Gemini CLI | `gemini-extension.json` | Install the public GitHub repository as an extension. |
+| Kimi Code | `kimi.plugin.json` | [Install the plugin](#kimi-code) with its MCP connection and eight skills. |
+| Skills.sh | `skills/*/SKILL.md` | [Install individual skills](#skillssh) in a project with an MCP client. |
 | Agent Plugins clients | `plugin.json` and `mcp.json` | Install using the client's Agent Plugins workflow. |
 
 ### Antigravity
@@ -157,6 +159,48 @@ gemini extensions install https://github.com/flipradar/resell-pro-claude-plugin
 Restart Gemini CLI after installation. If authentication is needed, run
 `/mcp auth resell-pro` inside Gemini CLI and complete the normal browser OAuth
 flow.
+
+### Kimi Code
+
+In Kimi Code, install from the main branch so you get the Kimi manifest
+even if an older release is available.
+
+```text
+/plugins install https://github.com/flipradar/resell-pro-claude-plugin/tree/main
+/reload
+```
+
+Open `/plugins` and check that **Resell Pro** and its MCP server are enabled.
+Check the connection with `/mcp`. If needed, run
+`/mcp-config login plugin-resell-pro:resell-pro` and follow the
+[browser sign-in steps](SETUP.md). The plugin includes all eight skills,
+so you can skip the separate skills install.
+
+### Skills.sh
+
+Browse [Resell Pro on Skills.sh](https://www.skills.sh/flipradar/resell-pro-claude-plugin)
+or use the [Skills CLI](https://www.skills.sh/docs/cli) with your MCP client. First connect `resell-pro` to `https://resellpro.com/mcp`
+over HTTP with [OAuth](SETUP.md). The CLI copies instructions only. Each
+skill needs the Resell Pro tools to look up Vinted data.
+
+List the available skills and choose one for the current project.
+
+```sh
+npx skills add flipradar/resell-pro-claude-plugin --list
+npx skills add flipradar/resell-pro-claude-plugin --skill compare-brands --project
+```
+
+To install all eight for Codex in the current project, run this instead.
+
+```sh
+npx skills add flipradar/resell-pro-claude-plugin --agent codex --skill '*' --project
+```
+
+Try asking “Compare Levi's and Wrangler jeans in France over the last
+30 days. Include the number of comparable listings and the median prices
+observed when they were marked as sold.” You can research the market without
+linking a shop. Check that the response includes the market and time period,
+and flags any missing data.
 
 ## Supported MCP tools
 

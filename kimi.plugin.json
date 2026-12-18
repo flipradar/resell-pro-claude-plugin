@@ -1,0 +1,27 @@
+{
+  "name": "resell-pro",
+  "version": "1.0.0",
+  "description": "Manage your Vinted shop with Resell Pro. Track sales, spot slow-moving listings and compare your prices with similar items observed as sold.",
+  "author": {
+    "name": "Resell Pro",
+    "email": "hello@resellpro.com"
+  },
+  "homepage": "https://resellpro.com/tools/mcp",
+  "license": "MIT",
+  "keywords": ["vinted", "resale", "market-research", "analytics"],
+  "interface": {
+    "displayName": "Resell Pro",
+    "shortDescription": "Track Vinted sales and compare resale prices.",
+    "longDescription": "Link your shop to track sales and spot slow-moving listings. Research brands, estimate margins and draft listings. Prices and dates reflect tracked items when first observed as sold and may differ from the final transaction. You make all changes yourself on Vinted.",
+    "developerName": "Resell Pro",
+    "websiteURL": "https://resellpro.com/tools/mcp"
+  },
+  "skills": "./skills/",
+  "mcpServers": {
+    "resell-pro": {
+      "transport": "http",
+      "url": "https://resellpro.com/mcp",
+      "auth": "oauth"
+    }
+  }
+}
