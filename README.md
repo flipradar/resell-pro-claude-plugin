@@ -2,6 +2,8 @@
 
 
 [![Resell Pro MCP connector](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.flipradar/resell-pro)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-flipradar-resell-pro-claude-plugin-fe5e7b11/badge.svg)](https://www.tensorblock.co/mcp/servers/github-flipradar-resell-pro-claude-plugin-fe5e7b11)
+
 
 Manage your Vinted shop from Claude, ChatGPT, Cursor or Gemini CLI with the
 [Resell Pro MCP server](https://resellpro.com/tools/mcp). Link your shop to
