@@ -120,6 +120,32 @@ ln -s /path/to/resell-pro-claude-plugin ~/.cursor/plugins/local/resell-pro
 Cursor loads the included skills and connects to `https://resellpro.com/mcp`.
 Complete the normal browser OAuth flow when prompted.
 
+### DeepSeek Harness
+
+Install the plugin from GitHub in the Web profile of
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
+(tested with 0.3.0-rc.4). The plugin ships ready to use, with no build step.
+
+```sh
+dsh plugin --profile web add github:flipradar/resell-pro-claude-plugin
+```
+
+Open **Plugins**, select **Resell Pro**, enable the plugin and choose
+**Connect Resell Pro**. Sign in and review the permissions in your browser.
+DeepSeek Harness manages the OAuth grant on your host. You can use the free
+tier without a personal API key. Use a private profile on a trusted host.
+
+Try asking "Compare observed sold prices for Levi's 501 jeans in France
+over the last 30 days. Include the sample size." For sales tracking,
+link your own shop in Resell Pro first. Prices reflect what was visible
+when an item was observed as sold and may differ from the final amount.
+
+To remove access on this host, sign out on the plugin page before uninstalling.
+
+```sh
+dsh plugin --profile web remove dsh-resell-pro
+```
+
 ### Gemini CLI
 
 Install the extension from this public repository:
