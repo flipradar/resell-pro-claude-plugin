@@ -1,0 +1,24 @@
+{
+  "name": "dsh-resell-pro",
+  "version": "1.0.0",
+  "description": "Track Vinted shop sales, find slow-moving listings and compare observed sold prices with Resell Pro.",
+  "license": "MIT",
+  "homepage": "https://resellpro.com/tools/mcp",
+  "repository": "github:flipradar/resell-pro-claude-plugin",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "mcp", "vinted", "resale"],
+  "icon": "./assets/logo.png",
+  "main": "./deepseek/index.mjs",
+  "exports": {
+    ".": "./deepseek/index.mjs",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": ["deepseek/index.mjs", "locale/*.json", "cordis.patch.yml", "assets/logo.png"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" }
+  },
+  "scripts": {
+    "test": "node --test deepseek/index.test.mjs"
+  }
+}
