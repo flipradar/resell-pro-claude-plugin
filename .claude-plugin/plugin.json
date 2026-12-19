@@ -1,0 +1,21 @@
+{
+  "name": "resell-pro",
+  "displayName": "Resell Pro",
+  "version": "1.7.1",
+  "description": "Manage your Vinted shop with Resell Pro. Track sales, spot slow-moving listings and compare your prices with similar items observed as sold.",
+  "author": {
+    "name": "Resell Pro",
+    "email": "hello@resellpro.com"
+  },
+  "homepage": "https://resellpro.com/tools/mcp",
+  "privacyPolicyUrl": "https://resellpro.com/mcp/privacy",
+  "repository": "https://github.com/flipradar/resell-pro-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "vinted",
+    "resale",
+    "market-research",
+    "analytics"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}
