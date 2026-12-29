@@ -69,7 +69,7 @@ Run `/reload-plugins` or restart Claude Code. Open `/mcp`, select the
 Resell Pro server and [authorize access](SETUP.md). If you already connected
 the same server, use only one configuration to avoid duplicate tools.
 
-Try `/resell-pro:compare-brands Nike and Adidas hoodies in France`.
+Try `/resell-pro:compare-brands Nike and Adidas in France over 30 days`.
 Check that the result includes observed sales and the time period.
 
 ## Install and connect
