@@ -54,12 +54,30 @@ before sourcing a specific item.
 > Compare Carhartt jackets and trousers in France over the last 30 days.
 > Show sell-through, time to sell and sample size for each. Flag any missing data.
 
+## Install the Claude Code plugin
+
+For all eight skills and the MCP connection together, run these commands
+one at a time inside Claude Code. This is an alternative to the standalone
+MCP setup above.
+
+```text
+/plugin marketplace add flipradar/resell-pro-claude-plugin
+/plugin install resell-pro@resell-pro
+```
+
+Run `/reload-plugins` or restart Claude Code. Open `/mcp`, select the
+Resell Pro server and [authorize access](SETUP.md). If you already connected
+the same server, use only one configuration to avoid duplicate tools.
+
+Try `/resell-pro:compare-brands Nike and Adidas hoodies in France`.
+Check that the result includes observed sales and the time period.
+
 ## Install and connect
 
 | Client | Package entry point | Setup |
 | --- | --- | --- |
 | Antigravity | `.antigravity-plugin/plugin.json` and `mcp_config.json` | Install from the Antigravity Marketplace once listed, or install directly from this GitHub repository with `agy plugin install`. |
-| Claude Code and Cowork | `.claude-plugin/plugin.json` | Install from the [Claude directory listing](https://claude.ai/directory/resellpro) or load from this repository. |
+| Claude Code and Cowork | `.claude-plugin/plugin.json` | Use the [Claude Code plugin](#install-the-claude-code-plugin) or connect the [Claude directory listing](https://claude.ai/directory/resellpro) for MCP tools. |
 | Cursor | `.cursor-plugin/plugin.json` | Install from Cursor's plugin marketplace once listed, or load a local clone for development. |
 | Gemini CLI | `gemini-extension.json` | Install the public GitHub repository as an extension. |
 | Kimi Code | `kimi.plugin.json` | [Install the plugin](#kimi-code) with its MCP connection and eight skills. |

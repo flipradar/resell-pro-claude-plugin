@@ -1,0 +1,17 @@
+{
+  "name": "resell-pro",
+  "metadata": {
+    "description": "Vinted market research and shop analytics by Resell Pro."
+  },
+  "owner": {
+    "name": "Resell Pro",
+    "email": "hello@resellpro.com"
+  },
+  "plugins": [
+    {
+      "name": "resell-pro",
+      "source": "./",
+      "description": "Research Vinted sales, compare prices and review your shop with eight skills and the Resell Pro MCP server."
+    }
+  ]
+}
