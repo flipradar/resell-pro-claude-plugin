@@ -12,6 +12,19 @@ net profit.
 Research what sells, estimate resale margins and draft listings before you
 buy or list an item. You make all price and listing changes yourself on Vinted.
 
+## Check Vinted sold prices
+
+Ask what a brand or item has been selling for in a Vinted market. The server
+returns the median price of the sales it observed, how long items took to sell
+and recent sold listings with their links.
+
+> What was the median price of Levi's 501 jeans on Vinted in France over the
+> last 30 days, and how many sales did you observe?
+
+The sold price is the last listing price seen before the sale was detected. A
+private offer or bundle discount may have lowered what the buyer paid. You can
+also [search sold listings on the web](https://resellpro.com/tools/vinted-sold-listings).
+
 ## Connect Vinted data to Claude
 
 [Open Resell Pro in Claude](https://claude.ai/directory/resellpro), select

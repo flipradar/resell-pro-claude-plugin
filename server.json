@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.flipradar/resell-pro",
   "title": "Resell Pro",
-  "description": "Manage your Vinted shop. Track sales, spot slow-moving listings and compare prices with sold items.",
-  "version": "1.9.0",
+  "description": "Check Vinted sold prices and time to sell, and manage your shop: track sales and slow listings.",
+  "version": "1.9.1",
   "websiteUrl": "https://resellpro.com/tools/mcp",
   "repository": {
     "url": "https://github.com/flipradar/resell-pro-claude-plugin",
